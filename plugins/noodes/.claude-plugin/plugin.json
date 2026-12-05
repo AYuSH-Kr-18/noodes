@@ -1,0 +1,7 @@
+{
+  "name": "noodes",
+  "version": "1.0.0",
+  "description": "Interview-driven, phased builder for annotatable LaTeX study-note PDFs: syllabus order, source-exact definitions, redrawn diagrams, PYQ model answers, video timestamp guide.",
+  "author": { "name": "AYuSH-Kr-18" },
+  "keywords": ["notes", "latex", "study", "exam", "pdf"]
+}

@@ -1,0 +1,135 @@
+% ================= noodes: shared preamble =================
+% Needs style.tex first (fonts, \definecolor{accent}, geometry, \NotesHeader,
+% \UnitName, \SourceShort, \ifNotesRuled, \ifNotesMinimalBoxes).
+\usepackage{xcolor,graphicx,array,booktabs,tabularx,longtable,multirow,colortbl,makecell}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,shapes.gates.logic.US,calc,fit,decorations.pathreplacing,backgrounds,matrix}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,titletoc}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+
+% ---------- colours (accent comes from style.tex) ----------
+\colorlet{accentdark}{accent!75!black}
+\colorlet{softbg}{accent!5}
+\colorlet{tagc}{accent!80!black}
+\colorlet{flagc}{black!55}
+\hypersetup{colorlinks=true,linkcolor=accentdark,urlcolor=accentdark,citecolor=accentdark}
+
+% ---------- layout ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt}
+\linespread{1.07}
+\setlist{itemsep=1pt,topsep=3pt,leftmargin=1.4em}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\emergencystretch}{2.5em}
+
+% ---------- headings ----------
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{accentdark}}
+  {\large\MakeUppercase{\UnitName}~\thechapter}
+  {4pt}{\Huge\raggedright}[{\color{accent}\titlerule[1pt]}]
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\Large\bfseries\color{accentdark}\raggedright}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{accentdark}\raggedright}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{black!80}}{}{0em}{}
+\titlespacing*{\section}{0pt}{14pt}{4pt}
+\titlespacing*{\subsection}{0pt}{11pt}{3pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+% ---------- header / footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\NotesHeadOffset
+\renewcommand{\chaptermark}[1]{\markboth{\UnitName\ \thechapter: #1}{}}
+\fancyhead[LO,RE]{\small\color{black!50}\leftmark}
+\fancyhead[RO,LE]{\small\color{black!50}\NotesHeader}
+\fancyfoot[RO,LE]{\small\color{black!60}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{{\color{black!20}\hrule width\headwidth height\headrulewidth}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[RO,LE]{\small\color{black!60}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- topic tags ----------
+% Usage at the start of every topic:  \topictag{In syllabus, slides \& video} \vid{0:11:00 -- 0:14:00}
+\newcommand{\tagbox}[1]{{\small\color{tagc}\textbf{[#1]}}}
+\let\topictag\tagbox
+\newcommand{\vid}[1]{\hfill{\small\color{black!55}\(\blacktriangleright\)\,Video #1}}
+\newcommand{\srcnote}[1]{{\small\color{black!55}\textsl{(#1)}}}   % e.g. \srcnote{own}, \srcnote{Mano}, \srcnote{web}
+
+% ---------- boxes ----------
+\ifNotesMinimalBoxes
+  \tcbset{common/.style={enhanced,breakable,sharp corners,left=6pt,right=6pt,top=3pt,bottom=3pt,
+    fonttitle=\bfseries\small,colback=white,boxrule=0pt,leftrule=2pt,toprule=0pt,bottomrule=0pt,rightrule=0pt,
+    colbacktitle=white,titlerule=0pt,toptitle=2pt,bottomtitle=0pt}}
+  \tcbset{boxend/.style={boxrule=0pt,leftrule=2pt,toprule=0pt,bottomrule=0pt,rightrule=0pt,colback=white,colbacktitle=white}}
+  \tcbset{pyqhead/.style={coltitle=accentdark,colbacktitle=white,colframe=accent,leftrule=3pt},
+          asghead/.style={coltitle=accentdark,colbacktitle=white,colframe=accent!60}}
+\else
+  \tcbset{boxend/.style={}}
+  \tcbset{pyqhead/.style={coltitle=white,colbacktitle=accent},
+          asghead/.style={frame hidden,borderline={0.6pt}{0pt}{accent!70,dashed},
+            coltitle=accentdark,colbacktitle=accent!10}}
+  \tcbset{common/.style={enhanced,breakable,arc=1.5pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+    fonttitle=\bfseries\small}}
+\fi
+% Definition from the MAIN source:  \begin{defn}[: CPU] ... \end{defn}
+\newtcolorbox{defn}[1][]{common,colback=softbg,colframe=accent,boxrule=0.5pt,
+  coltitle=accentdark,colbacktitle=accent!12,title={Definition (\SourceShort)#1},boxend}
+% Definition from any other source / own:  \begin{defnx}[Definition (web): Flag register] ... \end{defnx}
+\newtcolorbox{defnx}[1][]{common,colback=white,colframe=accent!60,boxrule=0.5pt,
+  coltitle=accentdark,colbacktitle=accent!8,title={#1},boxend}
+\newtcolorbox{keypt}[1][Remember]{common,colback=white,colframe=black!30,boxrule=0.4pt,
+  leftrule=2.5pt,coltitle=black!75,colbacktitle=black!4,title={#1},boxend}
+% Source error: \begin{srcfix}\srcsays ...wrong... \correct ...right... \end{srcfix}
+\newtcolorbox{srcfix}[1][\SourceShort]{common,colback=white,colframe=flagc,boxrule=0.4pt,leftrule=2.5pt,
+  fontupper=\small,title={#1 error flagged \textendash\ shown, then corrected},coltitle=black!80,colbacktitle=black!6,boxend}
+\newcommand{\srcsays}[1][\SourceShort]{\textbf{#1 says:} }
+\newcommand{\correct}{\par\textbf{\color{accentdark}Correct:} }
+
+% PYQ:  \begin{pyq}{pyq:25q4}{Dec 2025 \textbullet\ Q4 \textbullet\ 5 marks} question \tcblower \ans answer \end{pyq}
+\newtcolorbox{pyq}[2]{common,colback=white,colframe=accent,boxrule=0.9pt,arc=0pt,
+  title={PYQ\quad #2},
+  segmentation style={black!35,dashed},
+  before upper={\phantomsection\label{#1}\itshape},after upper={\upshape},
+  lower separated=true,boxend,pyqhead}
+% Assignment: \begin{asg}{asg:a1q3}{A1 \textbullet\ Q3} question \tcblower \ans answer \end{asg}
+\newtcolorbox{asg}[2]{common,colback=white,colframe=accent!70,boxrule=0.6pt,arc=0pt,
+  title={Assignment\quad #2},
+  segmentation style={black!35,dashed},
+  before upper={\phantomsection\label{#1}\itshape},after upper={\upshape},boxend,asghead}
+\newcommand{\ans}{\textbf{\color{accentdark}Answer.}\ }
+
+\newtcolorbox{summary}[1][Quick revision]{common,colback=softbg,colframe=accent,boxrule=0.6pt,
+  coltitle=accentdark,colbacktitle=accent!14,title={#1},boxend}
+
+% ---------- annotation area (ruled layout only) ----------
+% Put \topicend at the end of EVERY section; it is empty unless the ruled layout was chosen.
+\ifNotesRuled
+  \newcommand{\topicend}{\par\needspace{3.2cm}\vspace{4pt}{\color{black!45}\footnotesize\textit{Notes}}\par
+    \begin{tikzpicture}\foreach \y in {0,...,4}{\draw[black!18] (0,-0.62*\y) -- (\linewidth,-0.62*\y);}\end{tikzpicture}\par}
+\else
+  \newcommand{\topicend}{}
+\fi
+
+% ---------- tikz styles ----------
+\tikzset{
+  >={Stealth[length=2mm]},
+  every picture/.style={font=\small},
+  blk/.style={draw=black!80,thick,minimum height=0.75cm,minimum width=1.6cm,align=center,fill=white},
+  blks/.style={blk,fill=softbg},
+  reg/.style={draw=black!80,thick,minimum height=0.55cm,align=center,fill=white},
+  arr/.style={->,thick},
+  darr/.style={<->,thick},
+  ctl/.style={->,thick,accent},
+  dec/.style={diamond,draw=black!80,thick,aspect=1.6,inner sep=1.5pt,align=center,fill=white},
+  term/.style={rounded rectangle,draw=black!80,thick,minimum height=0.7cm,align=center,fill=softbg},
+  lbl/.style={font=\footnotesize,color=black!70},
+  cell/.style={draw=black!80,minimum width=0.62cm,minimum height=0.55cm,anchor=west,inner sep=0pt}
+}
+% Caption right after every tikzpicture:  \figcap{Fig. 2.1: Instruction format}
+\newcommand{\figcap}[1]{\par\nopagebreak[4]\vspace{2pt}\nopagebreak[4]{\centering\small\color{black!65}\textit{#1}\par}\vspace{4pt}}
+\newcommand{\checkmarktext}{{\small\color{accentdark}(verified)}}

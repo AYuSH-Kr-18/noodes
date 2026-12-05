@@ -1,0 +1,13 @@
+{
+  "name": "noodes",
+  "owner": { "name": "AYuSH-Kr-18" },
+  "metadata": { "description": "Exam-ready LaTeX study notes (PDF) from a syllabus, slides, lecture videos and PYQs." },
+  "plugins": [
+    {
+      "name": "noodes",
+      "source": "./plugins/noodes",
+      "description": "Interview-driven, phased builder for annotatable LaTeX study-note PDFs.",
+      "version": "1.0.0"
+    }
+  ]
+}

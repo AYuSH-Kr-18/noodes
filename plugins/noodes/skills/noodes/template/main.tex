@@ -1,0 +1,17 @@
+% noodes main file. style-opts.tex and style.tex are written by make_style.py; edit only the unit lines below.
+\def\NotesSides{oneside}
+\input{style-opts.tex}
+\documentclass[11pt,\NotesSides]{report}
+\input{style.tex}
+\input{preamble.tex}
+\begin{document}
+\IfFileExists{front.tex}{\input{front.tex}}{}
+% One \IfFileExists line per module/unit, in syllabus order:
+\IfFileExists{m1.tex}{\input{m1.tex}}{}
+\IfFileExists{m2.tex}{\input{m2.tex}}{}
+\IfFileExists{m3.tex}{\input{m3.tex}}{}
+\IfFileExists{m4.tex}{\input{m4.tex}}{}
+\IfFileExists{m5.tex}{\input{m5.tex}}{}
+\IfFileExists{m6.tex}{\input{m6.tex}}{}
+\IfFileExists{back.tex}{\input{back.tex}}{}
+\end{document}
